@@ -27,10 +27,11 @@ class Feedback(Base):
     """
     __tablename__ = "feedback"
 
+    # Primary identification
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
     business_id = Column(String, ForeignKey("businesses.id", ondelete="CASCADE"), nullable=False)
 
-    # Feedback content
+    # Content submitted by customer
     title = Column(String, nullable=False)
     description = Column(Text, nullable=False)
     category = Column(SQLEnum(FeedbackCategory), nullable=False, index=True)

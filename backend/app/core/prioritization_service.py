@@ -36,8 +36,11 @@ class PrioritizationService:
         """
         Calculate comprehensive priority score for feedback
 
+        Formula: (alignment * 0.4) + (frequency * 0.3) + (impact * 0.2) + (urgency * 0.1)
+        Each component: 0.0-1.0, final score scaled to 0-100
+
         Returns:
-            Dict with all component scores and final priority score
+            Dict with component scores and final priority (0-100)
         """
         if weights is None:
             weights = self.default_weights
